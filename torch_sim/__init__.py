@@ -7,6 +7,7 @@ from importlib.metadata import version
 
 import torch_sim as ts
 from torch_sim import (
+    alamode_interface,
     autobatching,
     elastic,
     io,
@@ -79,6 +80,18 @@ from torch_sim.runners import (
 )
 from torch_sim.state import SimState, concatenate_states, initialize_state
 from torch_sim.trajectory import TorchSimTrajectory, TrajectoryReporter
+
+# ALAMODE interface (optional, import only if needed)
+try:
+    from torch_sim.alamode_interface import (
+        export_alamode_dataset,
+        generate_displacement_patterns,
+        write_alamode_displacements_forces,
+        write_alamode_structure,
+    )
+except ImportError:
+    # ALAMODE interface requires ASE, which is optional
+    pass
 
 
 PKG_DIR = os.path.dirname(__file__)
